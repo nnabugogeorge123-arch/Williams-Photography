@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c6a77d;
+  color: #0a0a0a;
+}
+
+/* Scrollbar in the studio palette */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c6a77d #111111;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #111111;
+}
+*::-webkit-scrollbar-thumb {
+  background: #735a36;
+  border: 2px solid #111111;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #c6a77d;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex cursor-pointer touch-manipulation select-none items-center justify-center gap-gutter-sm border border-white bg-white px-gutter-lg py-gutter-md font-label text-label-lg uppercase text-obsidian transition-colors duration-state-change hover:border-champagne hover:bg-champagne hover:text-on-champagne disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-dark {
+    @apply inline-flex cursor-pointer touch-manipulation select-none items-center justify-center gap-gutter-sm border border-obsidian bg-obsidian px-gutter-lg py-gutter-md font-label text-label-lg uppercase text-on-obsidian transition-colors duration-state-change hover:border-champagne-deep hover:bg-champagne-deep disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline-dark {
+    @apply inline-flex cursor-pointer touch-manipulation select-none items-center justify-center gap-gutter-sm border border-champagne bg-transparent px-gutter-lg py-gutter-md font-label text-label-lg uppercase text-on-obsidian transition-colors duration-state-change hover:bg-champagne hover:text-on-champagne disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline-light {
+    @apply inline-flex cursor-pointer touch-manipulation select-none items-center justify-center gap-gutter-sm border border-outline-light bg-transparent px-gutter-lg py-gutter-md font-label text-label-lg uppercase text-on-alabaster transition-colors duration-state-change hover:border-champagne hover:bg-champagne hover:text-on-champagne disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input-light {
+    @apply w-full rounded-sm border border-outline-light bg-alabaster px-gutter-md py-gutter-sm font-body text-body-md text-on-alabaster placeholder:text-muted-light focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne;
+  }
+  .input-dark {
+    @apply w-full rounded-sm border border-outline-dark bg-charcoal-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-charcoal placeholder:text-muted-dark focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne;
+  }
+  .field-label {
+    @apply font-label text-label-sm uppercase;
+  }
+  .eyebrow {
+    @apply font-label text-label-sm uppercase tracking-[0.2em];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
