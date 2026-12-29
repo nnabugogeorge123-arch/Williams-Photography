@@ -1,5 +1,6 @@
 import 'server-only';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { seedCategories, seedPackages } from './seed';
@@ -22,11 +23,25 @@ export interface DemoDb {
   secret: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), '.data');
+// Vercel's deployment bundle (/var/task) is read-only; only /tmp is writable.
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'williams-photography-data')
+  : path.join(process.cwd(), '.data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 let cache: DemoDb | null = null;
 let writeQueue: Promise<void> = Promise.resolve();
+let diskOk = true;
+const memoryFiles = new Map<string, Buffer>();
+
+function ensureDir(dir: string): boolean {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function freshDb(): DemoDb {
   return {
@@ -42,27 +57,41 @@ function freshDb(): DemoDb {
 
 export function getDb(): DemoDb {
   if (cache) return cache;
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (fs.existsSync(DB_FILE)) {
+  if (diskOk && ensureDir(DATA_DIR)) {
     try {
-      cache = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) as DemoDb;
-      return cache;
+      if (fs.existsSync(DB_FILE)) {
+        cache = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) as DemoDb;
+        return cache;
+      }
     } catch {
-      // corrupted file: reseed rather than crash the storefront
+      // corrupted or unreadable file: reseed rather than crash the storefront
     }
+  } else {
+    diskOk = false;
   }
   cache = freshDb();
-  fs.writeFileSync(DB_FILE, JSON.stringify(cache, null, 2));
+  if (diskOk) {
+    try {
+      fs.writeFileSync(DB_FILE, JSON.stringify(cache, null, 2));
+    } catch {
+      diskOk = false;
+    }
+  }
   return cache;
 }
 
 export function persist(): Promise<void> {
+  if (!diskOk) return Promise.resolve();
   const snapshot = JSON.stringify(getDb(), null, 2);
   writeQueue = writeQueue.then(() => {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const tmp = DB_FILE + '.tmp';
-    fs.writeFileSync(tmp, snapshot);
-    fs.renameSync(tmp, DB_FILE);
+    try {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      const tmp = DB_FILE + '.tmp';
+      fs.writeFileSync(tmp, snapshot);
+      fs.renameSync(tmp, DB_FILE);
+    } catch {
+      diskOk = false;
+    }
   });
   return writeQueue;
 }
@@ -71,8 +100,38 @@ export function uid(prefix: string): string {
   return `${prefix}-${crypto.randomBytes(8).toString('hex')}`;
 }
 
-export function uploadsDir(kind: 'uploads' | 'references'): string {
-  const dir = path.join(DATA_DIR, kind);
-  fs.mkdirSync(dir, { recursive: true });
-  return dir;
+function uploadKey(kind: 'uploads' | 'references', relPath: string): string {
+  return `${kind}/${relPath}`;
+}
+
+/** Writes an uploaded file to disk when possible, otherwise keeps it in memory. */
+export function writeUpload(kind: 'uploads' | 'references', relPath: string, buffer: Buffer): void {
+  const key = uploadKey(kind, relPath);
+  if (diskOk) {
+    const full = path.join(DATA_DIR, kind, relPath);
+    if (ensureDir(path.dirname(full))) {
+      try {
+        fs.writeFileSync(full, buffer);
+        return;
+      } catch {
+        diskOk = false;
+      }
+    } else {
+      diskOk = false;
+    }
+  }
+  memoryFiles.set(key, buffer);
+}
+
+export function readUpload(kind: 'uploads' | 'references', relPath: string): Buffer | null {
+  const key = uploadKey(kind, relPath);
+  const inMemory = memoryFiles.get(key);
+  if (inMemory) return inMemory;
+  try {
+    const full = path.join(DATA_DIR, kind, relPath);
+    if (fs.existsSync(full)) return fs.readFileSync(full);
+  } catch {
+    // unreadable disk: treat as missing
+  }
+  return null;
 }

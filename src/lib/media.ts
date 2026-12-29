@@ -1,10 +1,9 @@
 import 'server-only';
-import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { isSupabaseConfigured } from './config';
 import { serviceClient } from './supabase';
-import { uploadsDir } from './demo-store';
+import { readUpload, writeUpload } from './demo-store';
 
 export const COVERS_BUCKET = 'covers';
 export const REFERENCES_BUCKET = 'reference-images';
@@ -41,7 +40,7 @@ export async function saveCover(file: File): Promise<string> {
     const { data } = sb.storage.from(COVERS_BUCKET).getPublicUrl(name);
     return data.publicUrl;
   }
-  fs.writeFileSync(path.join(uploadsDir('uploads'), name), buffer);
+  writeUpload('uploads', name, buffer);
   return `/api/media/${name}`;
 }
 
@@ -59,9 +58,7 @@ export async function saveReference(file: File, draftId: string): Promise<string
     if (error) throw new Error(error.message);
     return name;
   }
-  const dir = path.join(uploadsDir('references'), safeDraft);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, path.basename(name)), buffer);
+  writeUpload('references', name, buffer);
   return name;
 }
 
@@ -73,10 +70,10 @@ export async function readReference(storagePath: string): Promise<{ data: Buffer
     if (error || !data) return null;
     return { data: Buffer.from(await data.arrayBuffer()), contentType: data.type || 'image/jpeg' };
   }
-  const full = path.join(uploadsDir('references'), storagePath);
-  if (!full.startsWith(uploadsDir('references')) || !fs.existsSync(full)) return null;
-  const ext = path.extname(full).toLowerCase();
+  const data = readUpload('references', storagePath);
+  if (!data) return null;
+  const ext = path.extname(storagePath).toLowerCase();
   const contentType =
     ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : ext === '.heic' ? 'image/heic' : 'image/jpeg';
-  return { data: fs.readFileSync(full), contentType };
+  return { data, contentType };
 }
