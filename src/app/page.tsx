@@ -167,12 +167,12 @@ export default async function HomePage() {
           <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pl-gutter-xl">
             <p className="eyebrow text-champagne">About Williams Photography</p>
             <h2 className="font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-              Sculpted Studio Craft, Uncluttered Storytelling.
+              My Photography Journey
             </h2>
             <p className="max-w-prose font-body text-body-lg text-muted-dark">
-              Every frame is built around deliberate light shaping and calm direction. Milestone
-              birthdays, intimate prewedding portraits, convocation celebrations — the studio removes
-              visual distractions so skin tones, fabric textures and genuine presence command the frame.
+              My name is Williams Ndifreke Ephraim. I started from scratch, learning as I went —
+              and today, through WILLIAMS PHOTOGRAPHY, my goal is to create timeless images that
+              tell stories, capture real emotions, and make every moment worth remembering.
             </p>
             <div className="grid grid-cols-3 gap-gutter-lg border-t border-outline-dark pt-gutter-lg">
               {[

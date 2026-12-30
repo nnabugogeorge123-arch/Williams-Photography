@@ -399,7 +399,7 @@ export default function BookingWizard({
               </label>
               <label className="flex flex-col gap-gutter-xs">
                 <span className="field-label text-on-charcoal">Phone / WhatsApp *</span>
-                <input type="tel" value={draft.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="e.g. 0801 234 5678" className="input-dark" autoComplete="tel" />
+                <input type="tel" value={draft.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="Your phone / WhatsApp number" className="input-dark" autoComplete="tel" />
                 {fieldErrors.phone && <span className="font-body text-body-md text-error">{fieldErrors.phone}</span>}
               </label>
               <label className="flex flex-col gap-gutter-xs">

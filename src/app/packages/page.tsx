@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Pricing & Packages',
   description:
-    'Transparent Nigerian Naira pricing for indoor, outdoor, prewedding, convocation, kiddies and lifestyle photography packages at Williams Photography, Lagos.',
+    'Transparent Nigerian Naira pricing for indoor, outdoor, prewedding, convocation, kiddies and lifestyle photography packages at Williams Photography, Port Harcourt.',
 };
 
 export default async function PackagesPage({

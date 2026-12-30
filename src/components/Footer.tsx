@@ -1,6 +1,14 @@
 import Link from 'next/link';
-import { studioAddress, studioInstagram, whatsappNumber } from '@/lib/config';
-import { IconInstagram, IconWhatsApp } from './Icons';
+import {
+  instagramUrl,
+  studioAddress,
+  studioBookingNote,
+  studioPhone,
+  studioPhoneHref,
+  tiktokUrl,
+  whatsappNumber,
+} from '@/lib/config';
+import { IconInstagram, IconPhone, IconTikTok, IconWhatsApp } from './Icons';
 
 export default function Footer() {
   return (
@@ -14,6 +22,7 @@ export default function Footer() {
             <p className="font-body text-body-md text-muted-dark">
               {studioAddress} · Editorial Portraits &amp; Film
             </p>
+            <p className="font-body text-body-md text-muted-dark">{studioBookingNote}</p>
             <p className="font-body text-body-md text-muted-dark">
               A 70% deposit secures every studio date. Balance is due on shoot day.
             </p>
@@ -42,12 +51,26 @@ export default function Footer() {
                 <IconWhatsApp className="h-4 w-4" /> WhatsApp
               </a>
               <a
-                href={`https://instagram.com/${studioInstagram.replace('@', '')}`}
+                href={studioPhoneHref}
+                className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
+              >
+                <IconPhone className="h-4 w-4" /> {studioPhone}
+              </a>
+              <a
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
               >
                 <IconInstagram className="h-4 w-4" /> Instagram
+              </a>
+              <a
+                href={tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
+              >
+                <IconTikTok className="h-4 w-4" /> TikTok
               </a>
             </div>
           </div>
@@ -56,7 +79,7 @@ export default function Footer() {
           <p className="font-body text-body-md text-muted-dark">
             © {new Date().getFullYear()} Williams Photography. All frames reserved.
           </p>
-          <p className="font-label text-label-sm uppercase text-muted-dark">Lagos · Nigeria</p>
+          <p className="font-label text-label-sm uppercase text-muted-dark">Port Harcourt · Nigeria</p>
         </div>
       </div>
     </footer>

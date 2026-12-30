@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { IconClose, IconMenu } from './Icons';
+import { studioAddress, studioBookingNote } from '@/lib/config';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -137,7 +138,8 @@ export default function Header() {
             Book a Session
           </Link>
           <p className="mt-auto pt-gutter-lg font-body text-body-md text-muted-dark">
-            14B Admiralty Way, Lekki Phase 1, Lagos
+            {studioAddress}
+            <span className="mt-gutter-xs block">{studioBookingNote}</span>
           </p>
         </div>
       </div>

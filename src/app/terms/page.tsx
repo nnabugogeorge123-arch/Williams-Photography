@@ -13,7 +13,7 @@ const sections = [
     title: 'Booking & Deposit',
     body: [
       'A booking is only confirmed after a 70% deposit of the total package price has been successfully paid and verified through Paystack. Until then, the selected date remains open to other clients.',
-      'The remaining 30% balance is due on or before the shoot day, payable by transfer or cash at the studio before the session begins.',
+      'The remaining 30% balance is due on or before the shoot day, payable by transfer or cash before the session begins.',
       'The deposit amount and balance are calculated automatically at checkout and shown on your booking summary and confirmation.',
     ],
   },
@@ -38,8 +38,8 @@ const sections = [
     title: 'Shoot Day Conduct',
     body: [
       'Please arrive 10 minutes before your session time with all outfits pressed and accessories ready. Lateness beyond 20 minutes shortens the session; beyond 45 minutes the session may be treated as a no-show.',
-      'Outfit counts follow your selected package. Additional outfits or extra edited images can be purchased at the studio, subject to time.',
-      'A maximum of one accompanying guest is allowed in the studio (a parent or guardian must accompany minors).',
+      'Outfit counts follow your selected package. Additional outfits or extra edited images can be purchased on the session day, subject to time.',
+      'A maximum of one accompanying guest is allowed at the session (a parent or guardian must accompany minors).',
     ],
   },
   {

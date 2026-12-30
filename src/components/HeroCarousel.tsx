@@ -7,7 +7,7 @@ import { IconArrowRight, IconChevronLeft, IconChevronRight } from './Icons';
 const slides = [
   {
     image: '/images/hero-1.jpg',
-    eyebrow: 'Lagos Editorial Portrait & Film Studio',
+    eyebrow: 'Port Harcourt Editorial Portrait & Film Studio',
     title: 'Light. Form. Timeless Presence.',
     sub: 'Minimalist gallery portraiture crafted with sculpted studio lighting and rich, high-contrast warmth.',
   },

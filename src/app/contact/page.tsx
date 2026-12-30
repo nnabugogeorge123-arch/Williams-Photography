@@ -1,12 +1,24 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
-import { IconInstagram, IconMail, IconPin, IconWhatsApp } from '@/components/Icons';
-import { studioAddress, studioEmail, studioInstagram, whatsappNumber } from '@/lib/config';
+import { IconCalendar, IconInstagram, IconMail, IconPhone, IconPin, IconTikTok, IconWhatsApp } from '@/components/Icons';
+import {
+  instagramUrl,
+  studioAddress,
+  studioBookingNote,
+  studioEmail,
+  studioInstagram,
+  studioPhone,
+  studioPhoneHref,
+  studioTikTok,
+  tiktokUrl,
+  whatsappDisplay,
+  whatsappNumber,
+} from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact Williams Photography, Lekki Lagos — studio inquiries, custom editorial campaigns, videography add-ons and group bookings. WhatsApp quick-chat available.',
+    'Contact Williams Photography, Port Harcourt, Rivers State — booking inquiries, custom editorial campaigns, videography add-ons and group bookings. WhatsApp quick-chat available.',
 };
 
 export default function ContactPage() {
@@ -20,18 +32,42 @@ export default function ContactPage() {
         <div className="flex flex-col gap-gutter-lg lg:col-span-5">
           <p className="eyebrow text-champagne-deep">Contact Us</p>
           <h1 className="font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-            Visit The Studio
+            Book the Studio Directly
           </h1>
           <p className="max-w-prose font-body text-body-md text-muted-light">
-            Questions about custom editorial campaigns, videography add-ons, or group bookings?
-            Reach our studio concierge directly — WhatsApp is fastest.
+            Questions about packages, custom editorial campaigns, videography add-ons or group
+            bookings? Reach Williams directly — WhatsApp is fastest.
           </p>
           <div className="flex flex-col gap-gutter-md border-t border-outline-light pt-gutter-lg">
             <div className="flex items-start gap-gutter-md">
               <IconPin className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
-                <p className="field-label">Studio Location</p>
+                <p className="field-label">Location</p>
                 <p className="font-body text-body-md text-muted-light">{studioAddress}</p>
+                <p className="mt-gutter-xs font-body text-body-md text-muted-light">{studioBookingNote}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-gutter-md">
+              <IconWhatsApp className="mt-0.5 h-5 w-5 text-champagne-deep" />
+              <div>
+                <p className="field-label">WhatsApp</p>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
+                >
+                  {whatsappDisplay}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-gutter-md">
+              <IconPhone className="mt-0.5 h-5 w-5 text-champagne-deep" />
+              <div>
+                <p className="field-label">Call / Phone</p>
+                <a href={studioPhoneHref} className="font-body text-body-md text-muted-light underline-offset-4 hover:underline">
+                  {studioPhone}
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-gutter-md">
@@ -47,13 +83,34 @@ export default function ContactPage() {
               <IconInstagram className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
                 <p className="field-label">Instagram</p>
-                <p className="font-body text-body-md text-muted-light">{studioInstagram}</p>
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
+                >
+                  {studioInstagram}
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-gutter-md">
-              <IconWhatsApp className="mt-0.5 h-5 w-5 text-champagne-deep" />
+              <IconTikTok className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
-                <p className="field-label">Studio Hours</p>
+                <p className="field-label">TikTok</p>
+                <a
+                  href={tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
+                >
+                  {studioTikTok}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-gutter-md">
+              <IconCalendar className="mt-0.5 h-5 w-5 text-champagne-deep" />
+              <div>
+                <p className="field-label">Session Hours</p>
                 <p className="font-body text-body-md text-muted-light">Mon – Sat · 9:00 AM – 6:00 PM</p>
               </div>
             </div>

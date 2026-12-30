@@ -104,6 +104,16 @@ export const IconInstagram = (p: IconProps) => (
     <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
   </svg>
 );
+export const IconPhone = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+  </svg>
+);
+export const IconTikTok = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={p.className ?? 'h-5 w-5'}>
+    <path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.9v3.1c-1.5 0-2.8-.5-3.9-1.3v6.6a5.7 5.7 0 11-5.7-5.7c.3 0 .7 0 1 .1v3.2a2.6 2.6 0 101.8 2.4V3h2.9z" />
+  </svg>
+);
 export const IconSpinner = (p: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden className={`${p.className ?? 'h-5 w-5'} animate-spin`}>
     <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2.5" />

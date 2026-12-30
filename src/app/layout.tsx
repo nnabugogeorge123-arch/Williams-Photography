@@ -20,11 +20,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Williams Photography — Luxury Editorial Portrait Studio, Lagos',
+    default: 'Williams Photography — Luxury Editorial Portrait Studio, Port Harcourt',
     template: '%s — Williams Photography',
   },
   description:
-    'Minimalist gallery portraiture and luxury editorial photography in Lagos. Birthdays, prewedding, convocation, kiddies and lifestyle sessions. Book online with a 70% deposit.',
+    'Minimalist gallery portraiture and luxury editorial photography in Port Harcourt, Rivers State. Birthdays, prewedding, convocation, kiddies and lifestyle sessions. Book online with a 70% deposit.',
 };
 
 export const viewport: Viewport = {

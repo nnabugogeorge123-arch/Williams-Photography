@@ -5,7 +5,7 @@ import { IconArrowRight } from '@/components/Icons';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'The story and aesthetic of Williams Photography — a Lagos editorial portrait studio built on sculpted light, calm direction and timeless framing.',
+    'My Photography Journey — the story of Williams Ndifreke Ephraim, the photographer behind Williams Photography in Port Harcourt, Rivers State. Your Story, Our Perspective.',
 };
 
 const showcase = [
@@ -39,12 +39,14 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl">
           <p className="eyebrow text-champagne">About Williams Photography</p>
           <h1 className="mt-gutter-md max-w-4xl font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            A Lagos Studio Built on Light, Form &amp; Presence.
+            My Photography Journey
           </h1>
+          <p className="mt-gutter-md font-headline text-title-lg uppercase tracking-[0.18em] text-champagne">
+            Your Story, Our Perspective
+          </p>
           <p className="mt-gutter-lg max-w-2xl font-body text-body-lg text-muted-dark">
-            Williams Photography is an editorial portrait and film studio in Lekki, Lagos —
-            crafting minimalist gallery portraiture for birthdays, preweddings, convocations,
-            kiddies and lifestyle milestones.
+            Based in Peter Odili, Port Harcourt, Rivers State — no walk-in office yet; all
+            sessions are confirmed directly via booking.
           </p>
         </div>
       </section>
@@ -62,22 +64,41 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pl-gutter-xl">
-            <p className="eyebrow text-champagne-deep">The Studio Story</p>
+            <p className="eyebrow text-champagne-deep">The Story</p>
             <h2 className="font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-              Sculpted Studio Craft, Uncluttered Storytelling.
+              My Photography Journey
             </h2>
-            <p className="max-w-prose font-body text-body-lg text-muted-light">
-              The studio began with a simple frustration: milestone photos that looked rushed,
-              overlit and cluttered. Williams Photography was built as the opposite — a dark,
-              quiet room where one sculpted light, a patient eye and rich bronze warmth do all
-              the talking.
+            <p className="font-headline text-title-md uppercase tracking-[0.14em] text-champagne-deep">
+              Your Story, Our Perspective
             </p>
-            <p className="max-w-prose font-body text-body-lg text-muted-light">
-              Whether it is a thirtieth birthday, an intimate prewedding sitting, a convocation
-              morning or a child&apos;s first studio session, the approach never changes: remove
-              distraction, shape the light, direct calmly, and let skin tones, fabric texture and
-              genuine presence command the frame.
-            </p>
+            <div className="flex max-w-prose flex-col gap-gutter-md font-body text-body-lg text-muted-light">
+              <p>
+                My name is Williams Ndifreke Ephraim, and my journey into photography started
+                with passion and a strong desire to create something meaningful.
+              </p>
+              <p>
+                I didn’t start with everything figured out, and I didn’t have my parents or
+                anyone to build the journey for me. I started from scratch, learning as I went.
+                I had the opportunity to learn from my Boss DEPRINCE PHOTOGRAPHY who taught me
+                photography for free, and I’m forever grateful for that opportunity. I also
+                appreciate my boss for the knowledge, guidance, and experience that helped
+                shape my skills.
+              </p>
+              <p>
+                Over time, I developed a deeper love for capturing moments and creating images
+                that people can look back on and appreciate.
+              </p>
+              <p>
+                Photography has taught me patience, creativity, discipline, and the importance
+                of constantly improving. I’m still learning, still exploring new techniques,
+                and pushing myself to become better, especially in videography.
+              </p>
+              <p>
+                Today, through WILLIAMS PHOTOGRAPHY, my goal is to create timeless images that
+                tell stories, capture real emotions, and make every moment worth remembering.
+              </p>
+              <p>This is only the beginning of my journey.</p>
+            </div>
             <div className="grid grid-cols-1 gap-gutter-lg border-t border-outline-light pt-gutter-lg sm:grid-cols-3">
               {[
                 ['4:5', 'Gallery-grade portrait framing'],
