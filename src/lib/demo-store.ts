@@ -20,7 +20,6 @@ export interface DemoDb {
   references: ReferenceImage[];
   blocked_dates: BlockedDate[];
   inquiries: Inquiry[];
-  secret: string;
 }
 
 // Vercel's deployment bundle (/var/task) is read-only; only /tmp is writable.
@@ -51,7 +50,6 @@ function freshDb(): DemoDb {
     references: [],
     blocked_dates: [],
     inquiries: [],
-    secret: crypto.randomBytes(32).toString('hex'),
   };
 }
 

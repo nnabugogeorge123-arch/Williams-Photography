@@ -3,13 +3,17 @@ import crypto from 'crypto';
 import { cookies } from 'next/headers';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { adminDemoPassword, adminEmail, isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from './config';
-import { getDb } from './demo-store';
 
 const COOKIE = 'wp_admin';
 const MAX_AGE = 60 * 60 * 12;
 
+// Derived from env only, so every serverless instance verifies the same cookie.
+// A per-instance random secret (e.g. from the demo db) breaks across Vercel lambdas.
 function demoSecret(): string {
-  return getDb().secret;
+  return crypto
+    .createHash('sha256')
+    .update(`williams-photography-admin-session:${adminDemoPassword}:${process.env.ADMIN_SESSION_SECRET ?? ''}`)
+    .digest('hex');
 }
 
 function sign(payload: string, secret: string): string {
@@ -55,15 +59,11 @@ export async function adminLogin(email: string, password: string): Promise<boole
   cookieStore.set(COOKIE, value, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production' && siteIsHttps(),
+    secure: process.env.NODE_ENV === 'production',
     maxAge: MAX_AGE,
     path: '/',
   });
   return true;
-}
-
-function siteIsHttps(): boolean {
-  return (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://');
 }
 
 export async function adminLogout(): Promise<void> {

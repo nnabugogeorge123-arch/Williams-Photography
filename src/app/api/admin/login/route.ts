@@ -12,7 +12,8 @@ export async function POST(req: Request) {
       );
     }
     return Response.json({ ok: true });
-  } catch {
-    return Response.json({ error: 'Login failed.' }, { status: 400 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Login failed.';
+    return Response.json({ error: `Login failed: ${message}` }, { status: 400 });
   }
 }

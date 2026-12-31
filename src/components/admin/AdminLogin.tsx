@@ -16,18 +16,37 @@ export default function AdminLogin({ supabaseMode }: { supabaseMode: boolean }) 
     if (busy) return;
     setBusy(true);
     setError('');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
+        signal: controller.signal,
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Login failed.');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || `Login failed (HTTP ${res.status}).`);
+      // Confirm the session cookie is actually accepted before leaving the form.
+      const probe = await fetch('/api/admin/data', { signal: controller.signal });
+      if (probe.status === 401) {
+        throw new Error('Signed in, but the session was not accepted on the next request. Please try again.');
+      }
+      if (!probe.ok) throw new Error(`Session check failed (HTTP ${probe.status}).`);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed.');
+      const message =
+        err instanceof DOMException && err.name === 'AbortError'
+          ? 'Login timed out. Check your connection and try again.'
+          : err instanceof TypeError
+            ? 'Could not reach the server. Check your connection and try again.'
+            : err instanceof Error
+              ? err.message
+              : 'Login failed.';
+      setError(message);
       setBusy(false);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
