@@ -2,28 +2,32 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import AdminShell, { ADMIN_SECTIONS, type SectionId } from './AdminShell';
 import ServicesPanel from './ServicesPanel';
 import BookingsPanel from './BookingsPanel';
 import CalendarPanel from './CalendarPanel';
 import InquiriesPanel from './InquiriesPanel';
-import { type AdminData } from './shared';
+import HeroMediaPanel from './HeroMediaPanel';
+import SiteContentPanel from './SiteContentPanel';
+import { statusLabels, statusStyles, type AdminData } from './shared';
 import { formatNaira } from '@/lib/currency';
-import { IconCheck, IconSpinner } from '../Icons';
+import { IconArrowRight, IconCheck, IconSpinner } from '../Icons';
 
-const TABS = [
-  { id: 'services', label: 'Service Cards & Pricing' },
-  { id: 'bookings', label: 'Bookings & References' },
-  { id: 'calendar', label: 'Blocked Dates' },
-  { id: 'inquiries', label: 'Inquiries' },
-] as const;
-
-type TabId = (typeof TABS)[number]['id'];
+const SECTION_INTROS: Record<SectionId, string> = {
+  overview: 'Studio operations at a glance.',
+  hero: 'Homepage hero slideshow, animation frames and headline copy.',
+  services: 'Service categories, packages, outfit counts and ₦ pricing.',
+  bookings: 'Client bookings, deposits, balances and reference images.',
+  calendar: 'Dates the studio is unavailable for new bookings.',
+  inquiries: 'Messages sent through the contact form.',
+  site: 'The photography journey story, contact channels and location.',
+};
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [data, setData] = useState<AdminData | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<TabId>('services');
+  const [section, setSection] = useState<SectionId>('overview');
   const [toastState, setToastState] = useState<{ message: string; kind: 'success' | 'error' } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -63,7 +67,7 @@ export default function AdminDashboard() {
 
   if (error) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-gutter-md bg-alabaster px-gutter-md text-on-alabaster">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-gutter-md bg-alabaster px-gutter-md text-on-alabaster">
         <p className="font-body text-body-lg text-error">{error}</p>
         <button type="button" onClick={() => { setError(''); load().catch((e) => setError(String(e))); }} className="btn-dark">
           Retry
@@ -74,86 +78,140 @@ export default function AdminDashboard() {
 
   if (!data) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-alabaster text-muted-light">
-        <IconSpinner className="h-7 w-7" />
+      <div className="flex min-h-screen items-center justify-center bg-alabaster text-muted-light">
+        <IconSpinner className="h-7 w-7 animate-spin" />
       </div>
     );
   }
 
-  const confirmedCount = data.bookings.filter((b) => ['confirmed', 'completed'].includes(b.status)).length;
-  const depositsCollected = data.bookings
-    .filter((b) => b.deposit_paid_at && b.status !== 'cancelled')
-    .reduce((sum, b) => sum + b.deposit_amount, 0);
+  const pendingCount = data.bookings.filter((b) => b.status === 'pending').length;
+  const currentLabel = ADMIN_SECTIONS.find((s) => s.id === section)?.label ?? 'Overview';
 
   return (
-    <div className="bg-alabaster py-section text-on-alabaster">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md md:px-gutter-xl">
-        <div className="flex flex-col justify-between gap-gutter-lg lg:flex-row lg:items-end">
-          <div>
-            <p className="eyebrow text-champagne-deep">Operations &amp; Gallery CMS</p>
-            <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-              Admin Dashboard
-            </h1>
-          </div>
-          <div className="flex flex-wrap items-stretch gap-gutter-md">
-            <Metric label="Active Categories" value={String(data.categories.filter((c) => c.active).length)} />
-            <Metric label="Confirmed Bookings" value={String(confirmedCount)} />
-            <Metric label="70% Deposits Collected" value={formatNaira(depositsCollected)} accent />
-            <button type="button" onClick={logout} className="btn-outline-light !py-gutter-sm self-center">
-              Sign Out
-            </button>
-          </div>
-        </div>
-
-        <div role="tablist" aria-label="Admin sections" className="flex flex-wrap items-center gap-gutter-sm border-b border-outline-light pb-gutter-md">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
-              className={`cursor-pointer touch-manipulation select-none rounded-full px-gutter-lg py-gutter-sm font-label text-label-sm uppercase transition-colors duration-state-change ${
-                tab === t.id
-                  ? 'bg-obsidian text-on-obsidian'
-                  : 'border border-outline-light bg-alabaster-elevated text-on-alabaster hover:border-champagne'
-              }`}
-            >
-              {t.label}
-              {t.id === 'bookings' && data.bookings.filter((b) => b.status === 'pending').length > 0 && (
-                <span className="ml-gutter-sm rounded-full bg-champagne px-1.5 py-0.5 text-[10px] text-on-champagne">
-                  {data.bookings.filter((b) => b.status === 'pending').length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {tab === 'services' && <ServicesPanel data={data} refresh={refresh} toast={toast} />}
-        {tab === 'bookings' && <BookingsPanel data={data} refresh={refresh} toast={toast} />}
-        {tab === 'calendar' && <CalendarPanel data={data} refresh={refresh} toast={toast} />}
-        {tab === 'inquiries' && <InquiriesPanel data={data} />}
+    <AdminShell section={section} onSelect={setSection} onLogout={() => void logout()} pendingBookings={pendingCount}>
+      <div>
+        <p className="eyebrow text-champagne-deep">Operations &amp; Gallery CMS</p>
+        <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
+          {currentLabel}
+        </h1>
+        <p className="mt-gutter-sm font-body text-body-md text-muted-light">{SECTION_INTROS[section]}</p>
       </div>
+
+      {section === 'overview' && <Overview data={data} onNavigate={setSection} />}
+      {section === 'hero' && <HeroMediaPanel data={data} refresh={refresh} toast={toast} />}
+      {section === 'services' && <ServicesPanel data={data} refresh={refresh} toast={toast} />}
+      {section === 'bookings' && <BookingsPanel data={data} refresh={refresh} toast={toast} />}
+      {section === 'calendar' && <CalendarPanel data={data} refresh={refresh} toast={toast} />}
+      {section === 'inquiries' && <InquiriesPanel data={data} />}
+      {section === 'site' && <SiteContentPanel data={data} refresh={refresh} toast={toast} />}
 
       {toastState && (
         <div
           role="status"
-          className={`fixed bottom-gutter-lg left-1/2 z-[70] flex -translate-x-1/2 animate-fade-up items-center gap-gutter-sm rounded-sm px-gutter-lg py-gutter-sm font-label text-label-sm uppercase shadow-lg ${
+          className={`fixed bottom-gutter-lg left-1/2 z-[80] flex -translate-x-1/2 animate-fade-up items-center gap-gutter-sm rounded-sm px-gutter-lg py-gutter-sm font-label text-label-sm uppercase shadow-lg ${
             toastState.kind === 'success' ? 'bg-success text-on-success' : 'bg-error text-on-error'
           }`}
         >
           <IconCheck className="h-4 w-4" /> {toastState.message}
         </div>
       )}
+    </AdminShell>
+  );
+}
+
+function Overview({ data, onNavigate }: { data: AdminData; onNavigate: (id: SectionId) => void }) {
+  const confirmedCount = data.bookings.filter((b) => ['confirmed', 'completed'].includes(b.status)).length;
+  const pendingCount = data.bookings.filter((b) => b.status === 'pending').length;
+  const depositsCollected = data.bookings
+    .filter((b) => b.deposit_paid_at && b.status !== 'cancelled')
+    .reduce((sum, b) => sum + b.deposit_amount, 0);
+  const recent = data.bookings.slice(0, 5);
+
+  return (
+    <div className="flex flex-col gap-gutter-xl">
+      <div className="grid grid-cols-2 gap-gutter-md lg:grid-cols-4">
+        <Metric label="Active Categories" value={String(data.categories.filter((c) => c.active).length)} />
+        <Metric label="Confirmed Bookings" value={String(confirmedCount)} />
+        <Metric label="70% Deposits Collected" value={formatNaira(depositsCollected)} accent />
+        <Metric label="Pending Bookings" value={String(pendingCount)} />
+        <Metric label="Hero Slides Live" value={String(data.site.hero.slides.length)} />
+        <Metric label="Active Packages" value={String(data.packages.filter((p) => p.active).length)} />
+        <Metric label="Blocked Dates" value={String(data.blocked_dates.length)} />
+        <Metric label="Inquiries" value={String(data.inquiries.length)} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3">
+        <div className="rounded-sm border border-outline-light bg-alabaster-elevated p-gutter-lg lg:col-span-2">
+          <div className="flex items-center justify-between gap-gutter-md">
+            <p className="eyebrow text-champagne-deep">Latest Bookings</p>
+            <button
+              type="button"
+              onClick={() => onNavigate('bookings')}
+              className="inline-flex cursor-pointer touch-manipulation select-none items-center gap-gutter-xs font-label text-label-sm uppercase text-champagne-deep transition-colors hover:text-on-alabaster"
+            >
+              All Bookings <IconArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+          {recent.length === 0 ? (
+            <p className="mt-gutter-md font-body text-body-md text-muted-light">
+              No bookings yet. New bookings appear here the moment a client checks out.
+            </p>
+          ) : (
+            <ul className="mt-gutter-md divide-y divide-outline-light">
+              {recent.map((b) => (
+                <li key={b.id} className="flex flex-wrap items-center gap-gutter-sm py-gutter-md">
+                  <span className="font-mono text-mono-sm tabular-nums text-champagne-deep">{b.reference}</span>
+                  <span className="flex-1 font-body text-body-md font-semibold">{b.client_name}</span>
+                  <span className="font-body text-body-md tabular-nums text-muted-light">{b.shoot_date}</span>
+                  <span className={`rounded-full border px-2 py-0.5 font-label text-[10px] uppercase ${statusStyles[b.status] ?? ''}`}>
+                    {statusLabels[b.status] ?? b.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-sm border border-outline-dark bg-obsidian p-gutter-lg text-on-obsidian">
+          <p className="eyebrow text-champagne">Quick Actions</p>
+          <div className="mt-gutter-md flex flex-col gap-gutter-sm">
+            {(
+              [
+                ['hero', 'Upload hero slides'],
+                ['services', 'Edit pricing & covers'],
+                ['calendar', 'Block a studio date'],
+                ['site', 'Update story & contact'],
+              ] as [SectionId, string][]
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onNavigate(id)}
+                className="flex cursor-pointer touch-manipulation select-none items-center justify-between gap-gutter-sm rounded-sm border border-outline-dark px-gutter-md py-gutter-md text-left font-label text-label-sm uppercase text-muted-dark transition-colors hover:border-champagne hover:text-champagne"
+              >
+                {label} <IconArrowRight className="h-4 w-4" />
+              </button>
+            ))}
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex cursor-pointer touch-manipulation select-none items-center justify-between gap-gutter-sm rounded-sm bg-champagne px-gutter-md py-gutter-md font-label text-label-sm uppercase text-on-champagne transition-opacity hover:opacity-90"
+            >
+              View Live Site <IconArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 function Metric({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="rounded-sm border border-outline-light bg-alabaster-elevated px-gutter-lg py-gutter-sm">
+    <div className="rounded-sm border border-outline-light bg-alabaster-elevated px-gutter-lg py-gutter-md">
       <span className="block font-label text-label-sm uppercase text-muted-light">{label}</span>
-      <span className={`font-headline text-title-lg tabular-nums ${accent ? 'text-champagne-deep' : 'text-on-alabaster'}`}>
+      <span className={`mt-gutter-xs block font-headline text-title-lg tabular-nums ${accent ? 'text-champagne-deep' : 'text-on-alabaster'}`}>
         {value}
       </span>
     </div>

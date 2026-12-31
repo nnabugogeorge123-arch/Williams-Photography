@@ -2,13 +2,13 @@ import Link from 'next/link';
 import HeroCarousel from '@/components/HeroCarousel';
 import { CategoryCard } from '@/components/Cards';
 import { IconArrowRight, IconCalendar, IconCamera, IconCheck } from '@/components/Icons';
-import { getCatalog } from '@/lib/data';
+import { getCatalog, getSiteContent } from '@/lib/data';
 import { formatNaira } from '@/lib/currency';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const catalog = await getCatalog();
+  const [catalog, site] = await Promise.all([getCatalog(), getSiteContent()]);
   const featured = catalog.filter((c) =>
     ['girls-birthday', 'prewedding', 'boys-lifestyle'].includes(c.slug)
   );
@@ -17,7 +17,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroCarousel />
+      <HeroCarousel hero={site.hero} />
 
       {/* Marquee strip */}
       <div className="overflow-hidden border-y border-outline-dark bg-charcoal py-gutter-md" aria-hidden>
@@ -167,12 +167,10 @@ export default async function HomePage() {
           <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pl-gutter-xl">
             <p className="eyebrow text-champagne">About Williams Photography</p>
             <h2 className="font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-              My Photography Journey
+              {site.about.title}
             </h2>
             <p className="max-w-prose font-body text-body-lg text-muted-dark">
-              My name is Williams Ndifreke Ephraim. I started from scratch, learning as I went —
-              and today, through WILLIAMS PHOTOGRAPHY, my goal is to create timeless images that
-              tell stories, capture real emotions, and make every moment worth remembering.
+              {site.about.paragraphs[0]}
             </p>
             <div className="grid grid-cols-3 gap-gutter-lg border-t border-outline-dark pt-gutter-lg">
               {[

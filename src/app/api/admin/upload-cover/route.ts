@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { adminErrorResponse, requireAdmin } from '@/lib/auth';
 import { updateCategory, updatePackage } from '@/lib/data';
 import { saveCover } from '@/lib/media';
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
     } else {
       throw new Error('Invalid target type.');
     }
+    revalidatePath('/', 'layout');
     return Response.json({ url });
   } catch (err) {
     return adminErrorResponse(err);

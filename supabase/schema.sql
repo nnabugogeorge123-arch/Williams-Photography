@@ -82,6 +82,13 @@ create table if not exists inquiries (
   created_at timestamptz not null default now()
 );
 
+-- CMS-editable site content: one row per section ('hero', 'about', 'contact').
+create table if not exists site_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
 -- ── Row Level Security ──────────────────────────────────────
 -- The app talks to Postgres through the service role (server-side only).
 -- Anon gets read-only access to the public catalog; everything else is locked.
@@ -92,6 +99,7 @@ alter table bookings enable row level security;
 alter table reference_images enable row level security;
 alter table blocked_dates enable row level security;
 alter table inquiries enable row level security;
+alter table site_settings enable row level security;
 
 drop policy if exists "public read active categories" on categories;
 create policy "public read active categories" on categories for select to anon using (active = true);
@@ -101,6 +109,9 @@ create policy "public read active packages" on packages for select to anon using
 
 drop policy if exists "public read blocked dates" on blocked_dates;
 create policy "public read blocked dates" on blocked_dates for select to anon using (true);
+
+drop policy if exists "public read site settings" on site_settings;
+create policy "public read site settings" on site_settings for select to anon using (true);
 
 -- ── Storage buckets ─────────────────────────────────────────
 

@@ -1,4 +1,4 @@
-import type { Category, Package } from './types';
+import type { Category, Package, SiteContent } from './types';
 
 export const seedCategories: Category[] = [
   {
@@ -126,3 +126,60 @@ export const seedPackages: Package[] = [
   pkg('pkg-bl-2', 'cat-boys-lifestyle', 2, 6, 70000, 2),
   pkg('pkg-bl-3', 'cat-boys-lifestyle', 3, 9, 90000, 3),
 ];
+
+export const seedSiteContent: SiteContent = {
+  hero: {
+    headline: 'Light. Form. Timeless Presence.',
+    subheadline:
+      'Minimalist gallery portraiture crafted with sculpted studio lighting and rich, high-contrast warmth.',
+    ctaLabel: 'Book a Session',
+    slides: [
+      {
+        id: 'hero-slide-1',
+        image: '/images/hero-1.jpg',
+        eyebrow: 'Port Harcourt Editorial Portrait & Film Studio',
+        title: 'Light. Form. Timeless Presence.',
+        sub: 'Minimalist gallery portraiture crafted with sculpted studio lighting and rich, high-contrast warmth.',
+      },
+      {
+        id: 'hero-slide-2',
+        image: '/images/hero-2.jpg',
+        eyebrow: 'Prewedding & Couples',
+        title: 'Two Stories. One Frame.',
+        sub: 'Intimate editorial portraits for couples — quiet direction, deliberate light, unforgettable presence.',
+      },
+      {
+        id: 'hero-slide-3',
+        image: '/images/hero-3.jpg',
+        eyebrow: 'Lifestyle & Editorial',
+        title: 'Presence, Sculpted in Bronze.',
+        sub: 'Urban lifestyle and studio sessions with magazine-grade framing, delivered in 5–7 days.',
+      },
+    ],
+  },
+  about: {
+    title: 'My Photography Journey',
+    tagline: 'Your Story, Our Perspective',
+    paragraphs: [
+      'My name is Williams Ndifreke Ephraim, and my journey into photography started with passion and a strong desire to create something meaningful.',
+      'I didn’t start with everything figured out, and I didn’t have my parents or anyone to build the journey for me. I started from scratch, learning as I went. I had the opportunity to learn from my Boss DEPRINCE PHOTOGRAPHY who taught me photography for free, and I’m forever grateful for that opportunity. I also appreciate my boss for the knowledge, guidance, and experience that helped shape my skills.',
+      'Over time, I developed a deeper love for capturing moments and creating images that people can look back on and appreciate.',
+      'Photography has taught me patience, creativity, discipline, and the importance of constantly improving. I’m still learning, still exploring new techniques, and pushing myself to become better, especially in videography.',
+      'Today, through WILLIAMS PHOTOGRAPHY, my goal is to create timeless images that tell stories, capture real emotions, and make every moment worth remembering.',
+      'This is only the beginning of my journey.',
+    ],
+  },
+  contact: {
+    whatsappNumber: '2348152229716',
+    whatsappDisplay: '08152229716',
+    phoneDisplay: '07076450553',
+    phoneHref: 'tel:+2347076450553',
+    email: 'bookings@williamsphotography.ng',
+    instagramHandle: '@williams_photography_.1',
+    instagramUrl: 'https://www.instagram.com/williams_photography_.1',
+    tiktokHandle: '@.williams.photography',
+    tiktokUrl: 'https://www.tiktok.com/@.williams.photography',
+    location: 'Peter Odili Axis, Port Harcourt, Rivers State',
+    note: 'Studio & on-location sessions booked online.',
+  },
+};

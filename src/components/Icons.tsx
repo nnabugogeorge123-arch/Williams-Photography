@@ -48,6 +48,35 @@ export const IconChevronDown = (p: IconProps) => (
     <path d="M6 10l6 6 6-6" />
   </svg>
 );
+export const IconChevronUp = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M6 14l6-6 6 6" />
+  </svg>
+);
+export const IconGrid = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="4" y="4" width="7" height="7" rx="1" />
+    <rect x="13" y="4" width="7" height="7" rx="1" />
+    <rect x="4" y="13" width="7" height="7" rx="1" />
+    <rect x="13" y="13" width="7" height="7" rx="1" />
+  </svg>
+);
+export const IconTag = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M20 13l-7 7-9-9V4h7l9 9z" />
+    <circle cx="8.5" cy="8.5" r="1.2" />
+  </svg>
+);
+export const IconLogout = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M9 4H5v16h4M14 8l4 4-4 4M8 12h10" />
+  </svg>
+);
+export const IconExternal = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M14 4h6v6M20 4l-9 9M18 13v7H4V6h7" />
+  </svg>
+);
 export const IconCheck = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M5 13l4 4L19 7" />

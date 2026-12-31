@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat, Plus_Jakarta_Sans } from 'next/font/google';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import SiteChrome from '@/components/SiteChrome';
+import { getSiteContent } from '@/lib/data';
 import './globals.css';
+
+export const dynamic = 'force-dynamic';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -33,13 +35,12 @@ export const viewport: Viewport = {
   themeColor: '#0A0A0A',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { contact } = await getSiteContent();
   return (
     <html lang="en" className={`${montserrat.variable} ${jakarta.variable}`}>
       <body className="flex min-h-screen flex-col bg-obsidian font-body text-on-obsidian antialiased">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SiteChrome contact={contact}>{children}</SiteChrome>
       </body>
     </html>
   );

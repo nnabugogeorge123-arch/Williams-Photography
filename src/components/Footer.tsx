@@ -1,16 +1,8 @@
 import Link from 'next/link';
-import {
-  instagramUrl,
-  studioAddress,
-  studioBookingNote,
-  studioPhone,
-  studioPhoneHref,
-  tiktokUrl,
-  whatsappNumber,
-} from '@/lib/config';
+import type { ContactContent } from '@/lib/types';
 import { IconInstagram, IconPhone, IconTikTok, IconWhatsApp } from './Icons';
 
-export default function Footer() {
+export default function Footer({ contact }: { contact: ContactContent }) {
   return (
     <footer className="border-t border-outline-dark bg-obsidian py-section text-on-obsidian">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md md:px-gutter-xl">
@@ -20,9 +12,9 @@ export default function Footer() {
               Williams<span className="text-champagne"> Photography</span>
             </Link>
             <p className="font-body text-body-md text-muted-dark">
-              {studioAddress} · Editorial Portraits &amp; Film
+              {contact.location} · Editorial Portraits &amp; Film
             </p>
-            <p className="font-body text-body-md text-muted-dark">{studioBookingNote}</p>
+            <p className="font-body text-body-md text-muted-dark">{contact.note}</p>
             <p className="font-body text-body-md text-muted-dark">
               A 70% deposit secures every studio date. Balance is due on shoot day.
             </p>
@@ -43,7 +35,7 @@ export default function Footer() {
             <div className="flex flex-col gap-gutter-sm">
               <span className="eyebrow text-champagne">Connect</span>
               <a
-                href={`https://wa.me/${whatsappNumber}`}
+                href={`https://wa.me/${contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
@@ -51,13 +43,13 @@ export default function Footer() {
                 <IconWhatsApp className="h-4 w-4" /> WhatsApp
               </a>
               <a
-                href={studioPhoneHref}
+                href={contact.phoneHref}
                 className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
               >
-                <IconPhone className="h-4 w-4" /> {studioPhone}
+                <IconPhone className="h-4 w-4" /> {contact.phoneDisplay}
               </a>
               <a
-                href={instagramUrl}
+                href={contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"
@@ -65,7 +57,7 @@ export default function Footer() {
                 <IconInstagram className="h-4 w-4" /> Instagram
               </a>
               <a
-                href={tiktokUrl}
+                href={contact.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted-dark transition-colors hover:text-on-obsidian"

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IconArrowRight } from '@/components/Icons';
+import { getSiteContent } from '@/lib/data';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -32,21 +35,21 @@ const principles = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const site = await getSiteContent();
   return (
     <>
       <section className="border-b border-outline-dark bg-obsidian py-section-lg text-on-obsidian">
         <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl">
           <p className="eyebrow text-champagne">About Williams Photography</p>
           <h1 className="mt-gutter-md max-w-4xl font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            My Photography Journey
+            {site.about.title}
           </h1>
           <p className="mt-gutter-md font-headline text-title-lg uppercase tracking-[0.18em] text-champagne">
-            Your Story, Our Perspective
+            {site.about.tagline}
           </p>
           <p className="mt-gutter-lg max-w-2xl font-body text-body-lg text-muted-dark">
-            Based in Peter Odili, Port Harcourt, Rivers State. Studio &amp; on-location
-            sessions booked online.
+            {site.contact.location}. {site.contact.note}
           </p>
         </div>
       </section>
@@ -66,38 +69,15 @@ export default function AboutPage() {
           <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pl-gutter-xl">
             <p className="eyebrow text-champagne-deep">The Story</p>
             <h2 className="font-headline text-headline-lg-mobile uppercase md:text-headline-lg">
-              My Photography Journey
+              {site.about.title}
             </h2>
             <p className="font-headline text-title-md uppercase tracking-[0.14em] text-champagne-deep">
-              Your Story, Our Perspective
+              {site.about.tagline}
             </p>
             <div className="flex max-w-prose flex-col gap-gutter-md font-body text-body-lg text-muted-light">
-              <p>
-                My name is Williams Ndifreke Ephraim, and my journey into photography started
-                with passion and a strong desire to create something meaningful.
-              </p>
-              <p>
-                I didn’t start with everything figured out, and I didn’t have my parents or
-                anyone to build the journey for me. I started from scratch, learning as I went.
-                I had the opportunity to learn from my Boss DEPRINCE PHOTOGRAPHY who taught me
-                photography for free, and I’m forever grateful for that opportunity. I also
-                appreciate my boss for the knowledge, guidance, and experience that helped
-                shape my skills.
-              </p>
-              <p>
-                Over time, I developed a deeper love for capturing moments and creating images
-                that people can look back on and appreciate.
-              </p>
-              <p>
-                Photography has taught me patience, creativity, discipline, and the importance
-                of constantly improving. I’m still learning, still exploring new techniques,
-                and pushing myself to become better, especially in videography.
-              </p>
-              <p>
-                Today, through WILLIAMS PHOTOGRAPHY, my goal is to create timeless images that
-                tell stories, capture real emotions, and make every moment worth remembering.
-              </p>
-              <p>This is only the beginning of my journey.</p>
+              {site.about.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
             <div className="grid grid-cols-1 gap-gutter-lg border-t border-outline-light pt-gutter-lg sm:grid-cols-3">
               {[

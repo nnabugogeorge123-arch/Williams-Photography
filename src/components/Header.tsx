@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { IconClose, IconMenu } from './Icons';
-import { studioAddress, studioBookingNote } from '@/lib/config';
+import type { ContactContent } from '@/lib/types';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -14,7 +14,7 @@ const links = [
   { href: '/terms', label: 'Terms' },
 ];
 
-export default function Header() {
+export default function Header({ contact }: { contact: ContactContent }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -138,8 +138,8 @@ export default function Header() {
             Book a Session
           </Link>
           <p className="mt-auto pt-gutter-lg font-body text-body-md text-muted-dark">
-            {studioAddress}
-            <span className="mt-gutter-xs block">{studioBookingNote}</span>
+            {contact.location}
+            <span className="mt-gutter-xs block">{contact.note}</span>
           </p>
         </div>
       </div>

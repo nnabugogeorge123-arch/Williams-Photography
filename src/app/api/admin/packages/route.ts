@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { adminErrorResponse, requireAdmin } from '@/lib/auth';
 import { createPackage, deletePackage, updatePackage } from '@/lib/data';
 import type { Package } from '@/lib/types';
@@ -18,6 +19,7 @@ export async function POST(req: Request) {
       String(body.name ?? '').trim() ||
       `${outfit_count} Outfit${outfit_count > 1 ? 's' : ''} (${edited_images} edited pictures)`;
     const pkg = await createPackage({ category_id, name, outfit_count, edited_images, price_ngn });
+    revalidatePath('/', 'layout');
     return Response.json(pkg);
   } catch (err) {
     return adminErrorResponse(err);
@@ -42,7 +44,9 @@ export async function PATCH(req: Request) {
         patch[key] = n;
       }
     }
-    return Response.json(await updatePackage(id, patch));
+    const updated = await updatePackage(id, patch);
+    revalidatePath('/', 'layout');
+    return Response.json(updated);
   } catch (err) {
     return adminErrorResponse(err);
   }
@@ -54,6 +58,7 @@ export async function DELETE(req: Request) {
     const id = new URL(req.url).searchParams.get('id') ?? '';
     if (!id) throw new Error('Missing package id.');
     await deletePackage(id);
+    revalidatePath('/', 'layout');
     return Response.json({ ok: true });
   } catch (err) {
     return adminErrorResponse(err);

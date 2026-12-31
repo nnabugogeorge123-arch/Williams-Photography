@@ -74,6 +74,49 @@ export interface Inquiry {
   created_at: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  image: string;
+  eyebrow: string;
+  /** Empty string falls back to the global hero headline. */
+  title: string;
+  /** Empty string falls back to the global hero subheadline. */
+  sub: string;
+}
+
+export interface HeroContent {
+  headline: string;
+  subheadline: string;
+  ctaLabel: string;
+  slides: HeroSlide[];
+}
+
+export interface AboutContent {
+  title: string;
+  tagline: string;
+  paragraphs: string[];
+}
+
+export interface ContactContent {
+  whatsappNumber: string;
+  whatsappDisplay: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  email: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  tiktokHandle: string;
+  tiktokUrl: string;
+  location: string;
+  note: string;
+}
+
+export interface SiteContent {
+  hero: HeroContent;
+  about: AboutContent;
+  contact: ContactContent;
+}
+
 export interface CatalogCategory extends Category {
   packages: Package[];
 }

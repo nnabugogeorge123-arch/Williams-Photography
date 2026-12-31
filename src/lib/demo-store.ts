@@ -3,7 +3,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
-import { seedCategories, seedPackages } from './seed';
+import { seedCategories, seedPackages, seedSiteContent } from './seed';
 import type {
   BlockedDate,
   Booking,
@@ -11,6 +11,7 @@ import type {
   Inquiry,
   Package,
   ReferenceImage,
+  SiteContent,
 } from './types';
 
 export interface DemoDb {
@@ -20,6 +21,7 @@ export interface DemoDb {
   references: ReferenceImage[];
   blocked_dates: BlockedDate[];
   inquiries: Inquiry[];
+  site?: SiteContent;
 }
 
 // Vercel's deployment bundle (/var/task) is read-only; only /tmp is writable.
@@ -50,6 +52,7 @@ function freshDb(): DemoDb {
     references: [],
     blocked_dates: [],
     inquiries: [],
+    site: structuredClone(seedSiteContent),
   };
 }
 
@@ -59,6 +62,7 @@ export function getDb(): DemoDb {
     try {
       if (fs.existsSync(DB_FILE)) {
         cache = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) as DemoDb;
+        if (!cache.site) cache.site = structuredClone(seedSiteContent);
         return cache;
       }
     } catch {

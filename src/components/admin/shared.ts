@@ -1,6 +1,6 @@
 'use client';
 
-import type { BlockedDate, Booking, Category, Inquiry, Package, ReferenceImage } from '@/lib/types';
+import type { BlockedDate, Booking, Category, Inquiry, Package, ReferenceImage, SiteContent } from '@/lib/types';
 
 export interface AdminData {
   categories: Category[];
@@ -9,6 +9,7 @@ export interface AdminData {
   references: ReferenceImage[];
   blocked_dates: BlockedDate[];
   inquiries: Inquiry[];
+  site: SiteContent;
 }
 
 export type ToastFn = (message: string, kind?: 'success' | 'error') => void;
@@ -33,6 +34,19 @@ export async function uploadCover(file: File, targetType: 'category' | 'package'
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || 'Upload failed.');
   return json.url as string;
+}
+
+export async function uploadHeroImage(file: File): Promise<string> {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch('/api/admin/hero-image', { method: 'POST', body: form });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || 'Upload failed.');
+  return json.url as string;
+}
+
+export async function saveSiteSection(section: 'hero' | 'about' | 'contact', value: unknown): Promise<SiteContent> {
+  return api('/api/admin/site', 'POST', { section, value }) as Promise<SiteContent>;
 }
 
 export const statusStyles: Record<string, string> = {

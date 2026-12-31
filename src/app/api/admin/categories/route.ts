@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { adminErrorResponse, requireAdmin } from '@/lib/auth';
 import { createCategory, deleteCategory, updateCategory } from '@/lib/data';
 import type { Category } from '@/lib/types';
@@ -18,6 +19,7 @@ export async function POST(req: Request) {
         ? body.group_tag
         : 'indoor') as Category['group_tag'],
     });
+    revalidatePath('/', 'layout');
     return Response.json(category);
   } catch (err) {
     return adminErrorResponse(err);
@@ -37,7 +39,9 @@ export async function PATCH(req: Request) {
     if (typeof body.active === 'boolean') patch.active = body.active;
     if (typeof body.sort_order === 'number') patch.sort_order = body.sort_order;
     if (['indoor', 'outdoor', 'prewedding', 'milestone'].includes(body.group_tag)) patch.group_tag = body.group_tag;
-    return Response.json(await updateCategory(id, patch));
+    const updated = await updateCategory(id, patch);
+    revalidatePath('/', 'layout');
+    return Response.json(updated);
   } catch (err) {
     return adminErrorResponse(err);
   }
@@ -49,6 +53,7 @@ export async function DELETE(req: Request) {
     const id = new URL(req.url).searchParams.get('id') ?? '';
     if (!id) throw new Error('Missing category id.');
     await deleteCategory(id);
+    revalidatePath('/', 'layout');
     return Response.json({ ok: true });
   } catch (err) {
     return adminErrorResponse(err);

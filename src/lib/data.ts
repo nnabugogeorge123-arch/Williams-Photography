@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { isSupabaseConfigured } from './config';
 import { serviceClient } from './supabase';
 import { getDb, persist, uid } from './demo-store';
+import { seedSiteContent } from './seed';
 import { balanceFor, depositFor } from './currency';
 import type {
   Availability,
@@ -13,7 +14,51 @@ import type {
   Inquiry,
   Package,
   ReferenceImage,
+  SiteContent,
 } from './types';
+
+// ─────────────────────────────────────────────────────────────
+// Site content (hero, about, contact) — CMS editable
+// ─────────────────────────────────────────────────────────────
+
+export type SiteSection = keyof SiteContent;
+
+export async function getSiteContent(): Promise<SiteContent> {
+  if (isSupabaseConfigured) {
+    const { data, error } = await serviceClient().from('site_settings').select('key, value');
+    if (error) throw new Error(error.message);
+    const stored = new Map((data ?? []).map((r) => [r.key as string, r.value]));
+    return {
+      hero: { ...seedSiteContent.hero, ...(stored.get('hero') ?? {}) },
+      about: { ...seedSiteContent.about, ...(stored.get('about') ?? {}) },
+      contact: { ...seedSiteContent.contact, ...(stored.get('contact') ?? {}) },
+    };
+  }
+  const db = getDb();
+  const site = db.site ?? seedSiteContent;
+  return {
+    hero: { ...seedSiteContent.hero, ...site.hero },
+    about: { ...seedSiteContent.about, ...site.about },
+    contact: { ...seedSiteContent.contact, ...site.contact },
+  };
+}
+
+export async function updateSiteSection<K extends SiteSection>(
+  section: K,
+  value: SiteContent[K]
+): Promise<SiteContent> {
+  if (isSupabaseConfigured) {
+    const { error } = await serviceClient()
+      .from('site_settings')
+      .upsert({ key: section, value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+    if (error) throw new Error(error.message);
+  } else {
+    const db = getDb();
+    db.site = { ...(db.site ?? seedSiteContent), [section]: value };
+    await persist();
+  }
+  return getSiteContent();
+}
 
 // ─────────────────────────────────────────────────────────────
 // Catalog

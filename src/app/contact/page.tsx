@@ -1,19 +1,9 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
 import { IconCalendar, IconInstagram, IconMail, IconPhone, IconPin, IconTikTok, IconWhatsApp } from '@/components/Icons';
-import {
-  instagramUrl,
-  studioAddress,
-  studioBookingNote,
-  studioEmail,
-  studioInstagram,
-  studioPhone,
-  studioPhoneHref,
-  studioTikTok,
-  tiktokUrl,
-  whatsappDisplay,
-  whatsappNumber,
-} from '@/lib/config';
+import { getSiteContent } from '@/lib/data';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -21,8 +11,9 @@ export const metadata: Metadata = {
     'Contact Williams Photography, Port Harcourt, Rivers State — booking inquiries, custom editorial campaigns, videography add-ons and group bookings. WhatsApp quick-chat available.',
 };
 
-export default function ContactPage() {
-  const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+export default async function ContactPage() {
+  const { contact } = await getSiteContent();
+  const waHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     'Hello Williams Photography! I would like to make a booking inquiry.'
   )}`;
 
@@ -43,8 +34,8 @@ export default function ContactPage() {
               <IconPin className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
                 <p className="field-label">Location</p>
-                <p className="font-body text-body-md text-muted-light">{studioAddress}</p>
-                <p className="mt-gutter-xs font-body text-body-md text-muted-light">{studioBookingNote}</p>
+                <p className="font-body text-body-md text-muted-light">{contact.location}</p>
+                <p className="mt-gutter-xs font-body text-body-md text-muted-light">{contact.note}</p>
               </div>
             </div>
             <div className="flex items-start gap-gutter-md">
@@ -57,7 +48,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
                 >
-                  {whatsappDisplay}
+                  {contact.whatsappDisplay}
                 </a>
               </div>
             </div>
@@ -65,8 +56,8 @@ export default function ContactPage() {
               <IconPhone className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
                 <p className="field-label">Call / Phone</p>
-                <a href={studioPhoneHref} className="font-body text-body-md text-muted-light underline-offset-4 hover:underline">
-                  {studioPhone}
+                <a href={contact.phoneHref} className="font-body text-body-md text-muted-light underline-offset-4 hover:underline">
+                  {contact.phoneDisplay}
                 </a>
               </div>
             </div>
@@ -74,8 +65,8 @@ export default function ContactPage() {
               <IconMail className="mt-0.5 h-5 w-5 text-champagne-deep" />
               <div>
                 <p className="field-label">Email</p>
-                <a href={`mailto:${studioEmail}`} className="font-body text-body-md text-muted-light underline-offset-4 hover:underline">
-                  {studioEmail}
+                <a href={`mailto:${contact.email}`} className="font-body text-body-md text-muted-light underline-offset-4 hover:underline">
+                  {contact.email}
                 </a>
               </div>
             </div>
@@ -84,12 +75,12 @@ export default function ContactPage() {
               <div>
                 <p className="field-label">Instagram</p>
                 <a
-                  href={instagramUrl}
+                  href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
                 >
-                  {studioInstagram}
+                  {contact.instagramHandle}
                 </a>
               </div>
             </div>
@@ -98,12 +89,12 @@ export default function ContactPage() {
               <div>
                 <p className="field-label">TikTok</p>
                 <a
-                  href={tiktokUrl}
+                  href={contact.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-md text-muted-light underline-offset-4 hover:underline"
                 >
-                  {studioTikTok}
+                  {contact.tiktokHandle}
                 </a>
               </div>
             </div>

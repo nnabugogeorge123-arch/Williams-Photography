@@ -5,7 +5,7 @@ import RefreshStatus from '@/components/booking/RefreshStatus';
 import { IconArrowRight, IconCalendar, IconCheck, IconWhatsApp } from '@/components/Icons';
 import { confirmIfPaid } from '@/lib/verification';
 import { formatNaira } from '@/lib/currency';
-import { whatsappNumber } from '@/lib/config';
+import { getSiteContent } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +46,7 @@ export default async function ConfirmedPage({
     month: 'long',
     year: 'numeric',
   });
-  const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  const waHref = `https://wa.me/${(await getSiteContent()).contact.whatsappNumber}?text=${encodeURIComponent(
     `Hello Williams Photography! My booking reference is ${booking.reference}.`
   )}`;
 
