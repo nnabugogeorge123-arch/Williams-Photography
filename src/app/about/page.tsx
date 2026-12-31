@@ -45,8 +45,8 @@ export default function AboutPage() {
             Your Story, Our Perspective
           </p>
           <p className="mt-gutter-lg max-w-2xl font-body text-body-lg text-muted-dark">
-            Based in Peter Odili, Port Harcourt, Rivers State — no walk-in office yet; all
-            sessions are confirmed directly via booking.
+            Based in Peter Odili, Port Harcourt, Rivers State. Studio &amp; on-location
+            sessions booked online.
           </p>
         </div>
       </section>
